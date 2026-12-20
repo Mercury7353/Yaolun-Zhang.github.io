@@ -648,10 +648,11 @@ main, .footer { position: relative; z-index: 2; }
   padding: clamp(1.1rem, 2.2vw, 1.8rem);
   border-left: 1px solid var(--line);
 }
-/* The ClustrMaps widget draws its own map; frame it like the paper figures. */
-.clustr { padding: 0.5rem; border-radius: 0.7rem; background: var(--plate); min-height: 8rem; overflow: hidden; }
-.clustr a { display: block; }
-.clustr img { display: block; width: 100%; height: auto; border-radius: 0.35rem; }
+.map-card--solo { grid-template-columns: minmax(0, 1fr); }
+/* The third-party visitor widget draws its own map inside this frame. */
+.tracker { border: 1px solid var(--line); border-radius: 0.7rem; overflow: hidden; }
+.tracker[hidden] { display: none; }
+.tracker img { display: block; width: 100%; height: auto; }
 .map-note { margin-top: auto; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.04em; color: var(--muted); }
 
 /* ───────────── Footer ───────────── */

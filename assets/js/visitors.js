@@ -1,23 +1,25 @@
 /* Visitors section.
-   1. The record of all visitors is kept by the ClustrMaps widget, loaded here.
-   2. The dotted live map shows the current visitor where they are reading from.
-      That lookup happens once per page view and is not stored anywhere. */
+   1. The dotted live map shows the current visitor where they are reading from.
+      That lookup happens once per page view and is not stored anywhere.
+   2. If a visitor-record widget is configured (visitors.mapmyvisitors_id in
+      _config.yml), it is loaded here. */
 (() => {
   'use strict';
 
-  /* ───────── ClustrMaps: the visitor record ─────────
+  /* ───────── The visitor record (third-party widget) ─────────
      Loaded on every page view so each visit is counted, without blocking the page.
-     The widget script finds its own tag by id="clustrmaps" and inserts the map next
-     to it. If it adds nothing, fall back to the plain image version of the widget. */
+     The widget script finds its own tag by id and inserts the map after it. If it
+     adds nothing, fall back to the plain image version of the widget. */
   (() => {
-    const box = document.getElementById('clustr');
+    const box = document.getElementById('tracker');
     if (!box || !box.dataset.widget) return;
     let settled = false;
     const useImage = () => {
       if (settled) return;
       settled = true;
       const img = new Image();
-      img.alt = 'Map of all visitors, by ClustrMaps';
+      img.alt = 'Map of all visitors';
+      img.onerror = () => { box.hidden = true; };
       img.src = box.dataset.image;
       box.append(img);
     };
@@ -26,9 +28,9 @@
       if (box.querySelector('img, canvas, svg, iframe, a')) settled = true; else useImage();
     };
     const script = document.createElement('script');
-    script.id = 'clustrmaps';
+    script.id = box.dataset.scriptId;
     script.src = box.dataset.widget;
-    script.onload = () => setTimeout(check, 2500);
+    script.onload = () => setTimeout(check, 4000);
     script.onerror = useImage;
     box.append(script);
   })();

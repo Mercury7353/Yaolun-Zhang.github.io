@@ -169,20 +169,24 @@
         <p class="kicker">Visitors</p>
         <h2 class="display">Who is reading, <em>and from where.</em></h2>
       </div>
-      <div class="map-card">
+      {% assign tracker_id = site.visitors.mapmyvisitors_id | default: "" %}
+      <div class="map-card{% if tracker_id == "" %} map-card--solo{% endif %}">
         <div class="map-wrap">
           <p class="map-label">Right now</p>
           <canvas id="map" role="img" aria-label="World map showing where you are reading from"></canvas>
           <p class="map-you" id="map-you">Locating you…</p>
+          {% if tracker_id == "" %}<p class="map-note">Your location is looked up once to draw this map and is not stored.</p>{% endif %}
         </div>
+        {% if tracker_id != "" %}
         <div class="map-side">
           <p class="map-label">Everyone so far</p>
-          {% assign clustr = "//clustrmaps.com/map_v2" %}{% assign clustr_q = "?d=" | append: site.visitors.clustrmaps_id | append: "&cl=ffffff" %}
-          <div class="clustr" id="clustr" data-widget="{{ clustr }}.js{{ clustr_q }}&w=a" data-image="{{ clustr }}.png{{ clustr_q }}">
-            <noscript><img src="{{ clustr }}.png{{ clustr_q }}" alt="Map of all visitors, by ClustrMaps"></noscript>
+          {% assign tracker_q = "?d=" | append: tracker_id | append: "&cl=ffffff" %}
+          <div class="tracker" id="tracker" data-script-id="mapmyvisitors" data-widget="//mapmyvisitors.com/map.js{{ tracker_q }}&w=a&co=0a0c18&ct=f4f3ea" data-image="//mapmyvisitors.com/map.png{{ tracker_q }}">
+            <noscript><img src="//mapmyvisitors.com/map.png{{ tracker_q }}" alt="Map of all visitors, by MapMyVisitors"></noscript>
           </div>
-          <p class="map-note">The record is kept by ClustrMaps. Your own point on the live map is looked up once and not stored.</p>
+          <p class="map-note">The record is kept by MapMyVisitors. Your own point on the live map is looked up once and not stored.</p>
         </div>
+        {% endif %}
       </div>
     </section>
   </main>

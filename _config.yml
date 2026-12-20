@@ -59,10 +59,13 @@ author:
   wikipedia        :
 
 
-# Visitors section. History is counted by the ClustrMaps widget (same id as
-# the previous site, so the record continues); `home` is the map's home marker.
+# Visitors section.
+# The site used the ClustrMaps widget until Dec 2026, when clustrmaps.com went
+# offline (its domain resolved to 127.0.0.1), so that script is no longer loaded.
+# To keep a visitor record again, create a free widget at mapmyvisitors.com and
+# paste the `d=` value from its embed code below; the panel then appears by itself.
 visitors:
-  clustrmaps_id    : "zWioxn8OCTkxKIlpAv3TnSua7Bb_qEtIXARbNMgyHIw"
+  mapmyvisitors_id : ""
   home:
     lat            : 44.5646
     lng            : -123.2620
