@@ -59,10 +59,10 @@ author:
   wikipedia        :
 
 
-# Visitor map (see visitor-map/README.md). Leave endpoint empty until the
-# tracker is deployed; the map then only shows each visitor their own location.
+# Visitors section. History is counted by the ClustrMaps widget (same id as
+# the previous site, so the record continues); `home` is the map's home marker.
 visitors:
-  endpoint         : ""
+  clustrmaps_id    : "zWioxn8OCTkxKIlpAv3TnSua7Bb_qEtIXARbNMgyHIw"
   home:
     lat            : 44.5646
     lng            : -123.2620
@@ -75,7 +75,6 @@ include:
   - files
 exclude:
   - docs
-  - visitor-map
   - google_scholar_crawler
   - "*.sublime-project"
   - "*.sublime-workspace"

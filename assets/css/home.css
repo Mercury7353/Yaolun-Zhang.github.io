@@ -630,43 +630,28 @@ main, .footer { position: relative; z-index: 2; }
 
 .map-card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem);
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
   border: 1px solid var(--line);
   border-radius: 1.1rem;
   background: var(--bg-raise);
   overflow: hidden;
 }
-.map-wrap { position: relative; padding: clamp(0.8rem, 2vw, 1.6rem); min-width: 0; }
-#map { display: block; width: 100%; aspect-ratio: 240 / 95; cursor: crosshair; }
-.map-tip {
-  position: absolute;
-  z-index: 2;
-  transform: translate(-50%, calc(-100% - 0.8rem));
-  padding: 0.35rem 0.6rem;
-  border-radius: 0.4rem;
-  background: var(--ink);
-  color: var(--bg);
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  white-space: nowrap;
-  pointer-events: none;
-}
+.map-wrap { display: grid; gap: 0.9rem; align-content: start; padding: clamp(1.1rem, 2.2vw, 1.8rem); min-width: 0; }
+#map { display: block; width: 100%; aspect-ratio: 240 / 95; }
+.map-label { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.map-you { font-family: var(--serif); font-size: clamp(1.3rem, 2.2vw, 1.75rem); line-height: 1.18; }
+.map-you b { font-weight: 400; font-style: italic; color: var(--accent); }
 .map-side {
   display: flex;
   flex-direction: column;
-  gap: 1.3rem;
-  padding: clamp(1.2rem, 2.4vw, 1.8rem);
+  gap: 0.9rem;
+  padding: clamp(1.1rem, 2.2vw, 1.8rem);
   border-left: 1px solid var(--line);
 }
-.map-you { font-family: var(--serif); font-size: 1.45rem; line-height: 1.18; }
-.map-you b { font-weight: 400; font-style: italic; color: var(--accent); }
-.map-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
-.map-stats[hidden], .map-top[hidden] { display: none; }
-.map-stats dt { font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-.map-stats dd { font-family: var(--serif); font-size: 2.1rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.map-top { display: grid; gap: 0.1rem; font-size: 0.9rem; }
-.map-top li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0; border-top: 1px solid var(--line); color: var(--ink-2); }
-.map-top li span:last-child { font-family: var(--mono); font-size: 0.76rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+/* The ClustrMaps widget draws its own map; frame it like the paper figures. */
+.clustr { padding: 0.5rem; border-radius: 0.7rem; background: var(--plate); min-height: 8rem; overflow: hidden; }
+.clustr a { display: block; }
+.clustr img { display: block; width: 100%; height: auto; border-radius: 0.35rem; }
 .map-note { margin-top: auto; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.04em; color: var(--muted); }
 
 /* ───────────── Footer ───────────── */

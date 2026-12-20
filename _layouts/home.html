@@ -171,18 +171,17 @@
       </div>
       <div class="map-card">
         <div class="map-wrap">
-          <canvas id="map" role="img" aria-label="World map of visitor locations"></canvas>
-          <div class="map-tip" id="map-tip" hidden></div>
+          <p class="map-label">Right now</p>
+          <canvas id="map" role="img" aria-label="World map showing where you are reading from"></canvas>
+          <p class="map-you" id="map-you">Locating you…</p>
         </div>
         <div class="map-side">
-          <p class="map-you" id="map-you">Locating you…</p>
-          <dl class="map-stats" id="map-stats" hidden>
-            <div><dt>Visits</dt><dd id="stat-total">0</dd></div>
-            <div><dt>Countries</dt><dd id="stat-countries">0</dd></div>
-            <div><dt>Places</dt><dd id="stat-places">0</dd></div>
-          </dl>
-          <ol class="map-top" id="map-top" hidden></ol>
-          <p class="map-note">City-level only. No IP addresses or personal data are stored.</p>
+          <p class="map-label">Everyone so far</p>
+          {% assign clustr = "//clustrmaps.com/map_v2" %}{% assign clustr_q = "?d=" | append: site.visitors.clustrmaps_id | append: "&cl=ffffff" %}
+          <div class="clustr" id="clustr" data-widget="{{ clustr }}.js{{ clustr_q }}&w=a" data-image="{{ clustr }}.png{{ clustr_q }}">
+            <noscript><img src="{{ clustr }}.png{{ clustr_q }}" alt="Map of all visitors, by ClustrMaps"></noscript>
+          </div>
+          <p class="map-note">The record is kept by ClustrMaps. Your own point on the live map is looked up once and not stored.</p>
         </div>
       </div>
     </section>
@@ -209,7 +208,6 @@
 
   <script>
     window.YZ_VISITORS = {
-      endpoint: {{ site.visitors.endpoint | default: "" | jsonify }},
       home: { lat: {{ site.visitors.home.lat | default: 44.56 }}, lng: {{ site.visitors.home.lng | default: -123.26 }}, label: {{ site.visitors.home.label | default: "Corvallis, Oregon" | jsonify }} }
     };
   </script>
