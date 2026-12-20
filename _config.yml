@@ -59,6 +59,15 @@ author:
   wikipedia        :
 
 
+# Visitor map (see visitor-map/README.md). Leave endpoint empty until the
+# tracker is deployed; the map then only shows each visitor their own location.
+visitors:
+  endpoint         : ""
+  home:
+    lat            : 44.5646
+    lng            : -123.2620
+    label          : "Corvallis, Oregon"
+
 # Reading Files
 include:
   - .htaccess
@@ -66,6 +75,7 @@ include:
   - files
 exclude:
   - docs
+  - visitor-map
   - google_scholar_crawler
   - "*.sublime-project"
   - "*.sublime-workspace"

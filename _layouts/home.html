@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.author.name }} · Agents that design, train and evolve themselves</title>
+  <meta name="description" content="{{ site.author.name }} is a PhD student at Oregon State University working on self-designing and self-evolving multi-agent systems, reinforcement learning for agents, and video agents.">
+  <meta name="theme-color" content="#05060d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ site.author.name }} · Agents that design, train and evolve themselves">
+  <meta property="og:description" content="PhD student at Oregon State University. Multi-agent systems, reinforcement learning, self-evolving agents.">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/home.css?v={{ site.time | date: '%s' }}">
+</head>
+<body>
+  <canvas id="swarm" aria-hidden="true"></canvas>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+  <header class="nav" id="nav">
+    <a class="nav-mark" href="#top" aria-label="Back to top"><span>YZ</span></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#story" data-nav="story">Story</a>
+      <a href="#papers" data-nav="papers">Papers</a>
+      <a href="#path" data-nav="path">Path</a>
+      <a href="#visitors" data-nav="visitors">Visitors</a>
+    </nav>
+    <a class="nav-cta" href="mailto:{{ site.author.email }}">Contact</a>
+  </header>
+
+  <main>
+    <!-- ───────────── Hero ───────────── -->
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <p class="eyebrow reveal-line"><span class="dot"></span>PhD student · Oregon State University</p>
+        <h1 class="hero-name" aria-label="{{ site.author.name }}">
+          <span class="line"><span>Yaolun</span></span>
+          <span class="line"><span>Zhang</span></span>
+        </h1>
+        <p class="hero-thesis reveal-line">I build agents that <em>design</em>, <em>train</em> and <em>evolve</em> themselves.</p>
+        <p class="hero-sub reveal-line">Multi-agent systems, reinforcement learning for agents, and video agents. Advised by Prof. <a href="https://huazhengwang.github.io/">Huazheng Wang</a>.</p>
+        <div class="hero-actions reveal-line">
+          <a class="btn btn-solid" href="#story">Read the story <span aria-hidden="true">↓</span></a>
+          <a class="btn" href="#papers">Papers</a>
+          <a class="btn" href="{{ site.author.googlescholar }}">Scholar</a>
+          <a class="btn" href="https://github.com/{{ site.author.github }}">GitHub</a>
+        </div>
+      </div>
+      <div class="hero-foot">
+        <p class="hero-hint"><span class="hint-key"></span>Every dot is an agent. Move to lead them, click to scatter them.</p>
+        <ul class="hero-venues" aria-label="Publication venues">
+          <li><b>NeurIPS</b> 2026</li>
+          <li><b>CVPR</b> 2026 ×2</li>
+          <li><b>ICML</b> 2025</li>
+          <li><b>{{ site.data.publications | size }}</b> papers</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ───────────── Story ───────────── -->
+    <section class="story" id="story">
+      <div class="story-intro">
+        <p class="kicker">The story so far</p>
+        <h2 class="display">Taking the human out of the loop, <em>one piece at a time.</em></h2>
+        <p class="lede">Each project here removes one more thing a person used to do by hand for an agent: advise it, measure it, design it, train it. The last one left is grading it.</p>
+      </div>
+
+      <div class="chapters">
+        {% for c in site.data.story %}
+        <article class="chapter" data-shape="{{ c.shape }}" id="chapter-{{ c.num }}">
+          <div class="chapter-text">
+            <p class="chapter-meta"><span class="chapter-no">{{ c.num }}</span><span>{{ c.when }}</span><span class="chapter-where">{{ c.where }}</span></p>
+            <h3 class="chapter-title">{{ c.title }}</h3>
+            {% for para in c.body %}<p class="chapter-body">{{ para }}</p>{% endfor %}
+            {% if c.works.size > 0 %}
+            <ul class="chapter-works">
+              {% for w in c.works %}
+              <li><a href="#paper-{{ w.ref }}" data-jump="{{ w.ref }}"><span>{{ w.label }}</span><i>{{ w.meta }}</i></a></li>
+              {% endfor %}
+            </ul>
+            {% endif %}
+          </div>
+          <p class="chapter-figure" aria-hidden="true">fig. {{ c.num }} · {{ c.figure }}</p>
+        </article>
+        {% endfor %}
+      </div>
+
+      <ol class="story-rail" aria-hidden="true">
+        {% for c in site.data.story %}<li data-rail="{{ c.shape }}"><a href="#chapter-{{ c.num }}" tabindex="-1">{{ c.num }}</a></li>{% endfor %}
+      </ol>
+    </section>
+
+    <!-- ───────────── Papers ───────────── -->
+    <section class="papers panel" id="papers">
+      <div class="section-head">
+        <p class="kicker">Publications</p>
+        <h2 class="display">The papers behind <em>each chapter.</em></h2>
+        <div class="filters" role="group" aria-label="Filter papers by topic">
+          <button class="chip is-on" data-filter="all" aria-pressed="true">All <i>{{ site.data.publications | size }}</i></button>
+          <button class="chip" data-filter="mas" aria-pressed="false">Multi-agent systems</button>
+          <button class="chip" data-filter="evolve" aria-pressed="false">Self-evolution</button>
+          <button class="chip" data-filter="rl" aria-pressed="false">Reinforcement learning</button>
+          <button class="chip" data-filter="video" aria-pressed="false">Video</button>
+          <button class="chip" data-filter="eval" aria-pressed="false">Evaluation</button>
+        </div>
+      </div>
+
+      <div class="paper-list" id="paper-list">
+        {% for p in site.data.publications %}
+        {% assign venue_kind = "preprint" %}{% unless p.venue contains "arXiv" %}{% assign venue_kind = "accepted" %}{% endunless %}
+        <article class="paper{% if p.featured %} paper--featured{% endif %}" id="paper-{{ p.id }}" data-tags="{{ p.tags | join: ' ' }}">
+          {% if p.featured and p.image %}
+          <button class="paper-figure" type="button" data-zoom="{{ p.image }}" aria-label="Enlarge figure for {{ p.title | escape }}">
+            <img src="{{ p.image }}" alt="Overview figure from {{ p.title | escape }}" loading="lazy" decoding="async">
+          </button>
+          {% endif %}
+          <div class="paper-text">
+            <p class="paper-meta"><span class="venue venue--{{ venue_kind }}">{{ p.venue }}</span><span>{{ p.date }}</span></p>
+            <h3 class="paper-title"><a href="{{ p.links[0].url }}">{{ p.title }}</a></h3>
+            <p class="paper-authors">{{ p.authors | replace: "Yaolun Zhang", "<b>Yaolun Zhang</b>" }}{% if p.note %} <span class="paper-note">{{ p.note }}</span>{% endif %}</p>
+            <p class="paper-summary">{{ p.summary }}</p>
+            <p class="paper-links">{% for l in p.links %}<a href="{{ l.url }}">{{ l.label }}<span aria-hidden="true"> ↗</span></a>{% endfor %}</p>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <p class="papers-empty" id="papers-empty" hidden>No papers under this topic yet.</p>
+    </section>
+
+    <!-- ───────────── Path ───────────── -->
+    <section class="path panel" id="path">
+      <div class="section-head">
+        <p class="kicker">Path</p>
+        <h2 class="display">Where the work <em>happened.</em></h2>
+      </div>
+      <div class="path-grid">
+        <div class="path-col">
+          <h3 class="path-label">Experience</h3>
+          <ul class="path-list">
+            {% for e in site.data.path.experience %}
+            <li><span class="path-when">{{ e.when }}</span><div><strong>{{ e.org }}</strong><p>{{ e.role }} · {{ e.topic }}</p></div></li>
+            {% endfor %}
+          </ul>
+          <h3 class="path-label">Education</h3>
+          <ul class="path-list">
+            {% for e in site.data.path.education %}
+            <li><span class="path-when">{{ e.when }}</span><div><strong>{{ e.org }}</strong><p>{{ e.role }} · {% if e.url %}<a href="{{ e.url }}">{{ e.topic }}</a>{% else %}{{ e.topic }}{% endif %}</p></div></li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="path-col">
+          <h3 class="path-label">News</h3>
+          <ul class="news-list">
+            {% for n in site.data.path.news %}
+            <li><span class="path-when">{{ n.when }}</span><p>{{ n.text }}</p></li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Visitors ───────────── -->
+    <section class="visitors panel" id="visitors">
+      <div class="section-head">
+        <p class="kicker">Visitors</p>
+        <h2 class="display">Who is reading, <em>and from where.</em></h2>
+      </div>
+      <div class="map-card">
+        <div class="map-wrap">
+          <canvas id="map" role="img" aria-label="World map of visitor locations"></canvas>
+          <div class="map-tip" id="map-tip" hidden></div>
+        </div>
+        <div class="map-side">
+          <p class="map-you" id="map-you">Locating you…</p>
+          <dl class="map-stats" id="map-stats" hidden>
+            <div><dt>Visits</dt><dd id="stat-total">0</dd></div>
+            <div><dt>Countries</dt><dd id="stat-countries">0</dd></div>
+            <div><dt>Places</dt><dd id="stat-places">0</dd></div>
+          </dl>
+          <ol class="map-top" id="map-top" hidden></ol>
+          <p class="map-note">City-level only. No IP addresses or personal data are stored.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer panel" id="contact">
+    <p class="kicker">Contact</p>
+    <h2 class="display">Working on agents that improve themselves? <em>Write to me.</em></h2>
+    <a class="footer-mail" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+    <div class="footer-row">
+      <p>© {{ site.time | date: '%Y' }} {{ site.author.name }} · Corvallis, Oregon</p>
+      <p class="footer-links">
+        <a href="{{ site.author.googlescholar }}">Google Scholar</a>
+        <a href="https://github.com/{{ site.author.github }}">GitHub</a>
+        <a href="#top">Back to top ↑</a>
+      </p>
+    </div>
+  </footer>
+
+  <dialog class="zoom" id="zoom" aria-label="Enlarged figure">
+    <form method="dialog"><button class="zoom-close" aria-label="Close">Close ✕</button></form>
+    <img id="zoom-img" alt="">
+  </dialog>
+
+  <script>
+    window.YZ_VISITORS = {
+      endpoint: {{ site.visitors.endpoint | default: "" | jsonify }},
+      home: { lat: {{ site.visitors.home.lat | default: 44.56 }}, lng: {{ site.visitors.home.lng | default: -123.26 }}, label: {{ site.visitors.home.label | default: "Corvallis, Oregon" | jsonify }} }
+    };
+  </script>
+  <script src="assets/js/land.js" defer></script>
+  <script src="assets/js/home.js?v={{ site.time | date: '%s' }}" defer></script>
+  <script src="assets/js/visitors.js?v={{ site.time | date: '%s' }}" defer></script>
+</body>
+</html>

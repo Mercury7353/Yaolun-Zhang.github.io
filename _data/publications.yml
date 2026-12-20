@@ -1,0 +1,155 @@
+# Publications shown on the homepage, newest first.
+# featured: true  -> large card with figure;  otherwise a compact row.
+# tags: mas (multi-agent systems) | evolve (self-evolution) | rl (reinforcement learning)
+#       video (video understanding) | eval (benchmarks & evaluation)
+
+- id: ucoe
+  title: "Verifier-Harness Co-Evolution for Training-Free Self-Improvement on Open-Ended Tasks"
+  venue: "arXiv 2026"
+  date: "2026.10"
+  authors: "Tianyi Xu, Yaolun Zhang, Yiran Wu, Joe Nguyen, Shengyu Dai, Saba Moeinizade, Zhenwen Shao, Qingyun Wu, Huazheng Wang"
+  summary: "On open-ended tasks there is no answer key, so the judge has to improve too. An executable verifier program co-evolves with the agent's harness while every model weight stays frozen."
+  tags: [evolve, eval]
+  links:
+    - { label: "Paper", url: "https://arxiv.org/abs/2610.17609" }
+
+- id: erb
+  featured: true
+  title: "EvalResearchBench: Can AI Agents Build Their Own Feedback for Recursive Self-Improvement?"
+  venue: "arXiv 2026"
+  date: "2026.10"
+  authors: "Yaolun Zhang, Tianyi Xu, Yujie Zhao, Jishen Zhao, Qingyun Wu, Huazheng Wang"
+  summary: "A benchmark for autonomous evaluation research: researcher agents select tasks, write graders and freeze an executable evaluator, which is then compared against 14 established benchmarks."
+  image: "images/papers/erb.webp"
+  tags: [eval, evolve]
+  links:
+    - { label: "Paper", url: "https://arxiv.org/abs/2610.04184" }
+
+- id: evopool
+  title: "EvoPool: Evolutionary Programmatic Annotation for Label-Efficient Specialized Supervision"
+  venue: "arXiv 2026"
+  date: "2026.06"
+  authors: "Tianyi Xu, Yaolun Zhang, Xuan Ouyang, Huazheng Wang"
+  summary: "Three agents evolve a pool of executable annotator programs for specialized, label-scarce domains, running thousands of times faster than annotating with an LLM."
+  tags: [evolve, mas]
+  links:
+    - { label: "Paper", url: "https://arxiv.org/abs/2606.01617" }
+    - { label: "Code", url: "https://github.com/tianyi0216/EvoPool" }
+
+- id: marl-workflows
+  title: "When Does Multi-Agent RL Improve LLM Workflows? Workflow, Scale, and Policy-Sharing Tradeoffs"
+  venue: "arXiv 2026"
+  date: "2026.05"
+  authors: "Yifan Zeng, Yiran Wu, Yaolun Zhang, Wentian Zhao, Kun Wan, Qingyun Wu, Huazheng Wang"
+  summary: "A controlled study of when outcome-reward multi-agent RL actually beats single-agent RL, across three workflows, three model scales, and shared versus isolated policies."
+  tags: [rl, mas]
+  links:
+    - { label: "Paper", url: "https://arxiv.org/abs/2605.24202" }
+    - { label: "Code", url: "https://github.com/XHMY/marl-llm-workflows" }
+
+- id: metaagent-x
+  featured: true
+  title: "MetaAgent-X: Breaking the Ceiling of Automatic Multi-Agent Systems via End-to-End Reinforcement Learning"
+  venue: "arXiv 2026"
+  date: "2026.05"
+  authors: "Yaolun Zhang, Yujie Zhao, Nan Wang, Yiran Wu, Jiayu Chang, Yizhao Chen, Qingyun Wu, Jishen Zhao, Huazheng Wang"
+  summary: "End-to-end RL that jointly optimizes how a multi-agent system is designed and how it is executed, with hierarchical rollouts and stagewise co-evolution."
+  image: "images/papers/metaagent-x.webp"
+  tags: [mas, rl]
+  links:
+    - { label: "Paper", url: "https://arxiv.org/abs/2605.14212" }
+    - { label: "Project", url: "https://mercury7353.github.io/MetaAgent-X-Page/" }
+    - { label: "Code", url: "https://github.com/pettingllms-ai/PettingLLMs" }
+    - { label: "Model", url: "https://huggingface.co/Mercury7353/MetaAgent-X" }
+
+- id: evochamber
+  featured: true
+  title: "EvoChamber: Test-Time Co-evolution of Multi-Agent System at Individual, Team, and Population Scales"
+  venue: "NeurIPS 2026"
+  date: "2026.05"
+  authors: "Yaolun Zhang, Tianyi Xu, Shengyu Dai, Zhenwen Shao, Qingyun Wu, Huazheng Wang"
+  summary: "A training-free pool of agents that co-evolves at test time. Starting from identically initialized agents, stable niche specialists emerge on their own."
+  image: "images/papers/evochamber.webp"
+  tags: [mas, evolve]
+  links:
+    - { label: "Paper", url: "https://arxiv.org/abs/2605.11136" }
+    - { label: "Code", url: "https://github.com/Mercury7353/EvoChamber" }
+
+- id: eva
+  featured: true
+  title: "EVA: Efficient Reinforcement Learning for End-to-End Video Agent"
+  venue: "CVPR 2026"
+  date: "2026.03"
+  authors: "Yaolun Zhang, Ruohui Wang, Jiahao Wang, Yepeng Tang, Xuanyu Zheng, Haonan Duan, Hao Lu, Hanming Deng, Lewei Lu"
+  summary: "A planning-before-perception video agent that decides what to watch, when, and how, trained with SFT, KTO and GRPO for query-driven long-video understanding."
+  image: "images/papers/eva.webp"
+  tags: [video, rl]
+  links:
+    - { label: "Paper", url: "https://arxiv.org/abs/2603.22918" }
+    - { label: "Project", url: "https://mercury7353.github.io/EVA-Page/" }
+    - { label: "Code", url: "https://github.com/wangruohui/EfficientVideoAgent" }
+    - { label: "Model", url: "https://huggingface.co/WRHC/EfficientVideoAgent/" }
+
+- id: live-evo
+  featured: true
+  title: "Live-Evo: Online Evolution of Agentic Memory from Continuous Feedback"
+  venue: "arXiv 2026"
+  date: "2026.02"
+  authors: "Yaolun Zhang, Yiran Wu, Maxwell Yang, Yijiong Yu, Qingyun Wu, Huazheng Wang"
+  summary: "An agent memory that keeps learning from a live stream, separating what happened from how to use it. Evaluated over ten weeks of real forecasting on Prophet Arena."
+  image: "images/papers/live-evo.webp"
+  tags: [evolve]
+  links:
+    - { label: "Paper", url: "https://arxiv.org/abs/2602.02369" }
+    - { label: "Project", url: "https://ag2ai.github.io/live-evo-page/" }
+    - { label: "Code", url: "https://github.com/ag2ai/Live-Evo" }
+
+- id: elv-halluc
+  title: "ELV-Halluc: Benchmarking Semantic Aggregation Hallucinations in Long Video Understanding"
+  venue: "CVPR 2026"
+  date: "2025.08"
+  authors: "Hao Lu, Jiahao Wang, Yaolun Zhang, Ruohui Wang, Xuanyu Zheng, Yepeng Tang, Dahua Lin, Lewei Lu"
+  summary: "The first benchmark dedicated to long-video hallucination. It isolates the case where every frame is understood correctly and the events are still assembled wrong."
+  tags: [video, eval]
+  links:
+    - { label: "Paper", url: "https://arxiv.org/abs/2508.21496" }
+    - { label: "Code", url: "https://github.com/hlsv02/ELV-Halluc" }
+
+- id: metaagent
+  featured: true
+  title: "MetaAgent: Automatically Constructing Multi-Agent Systems Based on Finite State Machines"
+  venue: "ICML 2025"
+  date: "2025.05"
+  authors: "Yaolun Zhang, Xiaogeng Liu, Chaowei Xiao"
+  summary: "Give it a task description and it designs the whole multi-agent system as a finite state machine, then optimizes it. No hand-built workflow, no external training data."
+  image: "images/papers/metaagent.webp"
+  tags: [mas]
+  links:
+    - { label: "Paper", url: "https://arxiv.org/abs/2507.22606" }
+    - { label: "ICML", url: "https://icml.cc/virtual/2025/poster/43677" }
+
+- id: pybench
+  featured: true
+  title: "PyBench: Evaluating LLM Agent on Various Real-World Coding Tasks"
+  venue: "arXiv 2024"
+  date: "2024.07"
+  authors: "Yaolun Zhang, Yinxu Pan, Yudong Wang, Jie Cai"
+  summary: "Everyday coding work for agents with a code interpreter: five task categories over more than ten file types, plus PyLlama3, a fine-tuned 8B model."
+  image: "images/papers/pybench.webp"
+  tags: [eval]
+  links:
+    - { label: "Paper", url: "https://arxiv.org/abs/2407.16732" }
+    - { label: "Code", url: "https://github.com/Mercury7353/PyBench" }
+
+- id: securitybot
+  featured: true
+  title: "Depending on Yourself When You Should: Mentoring LLM with RL Agents to Become the Master in Cybersecurity Games"
+  venue: "arXiv 2024"
+  date: "2024.03"
+  authors: "Yikuan Yan*, Yaolun Zhang*, Keman Huang"
+  note: "* equal contribution"
+  summary: "SecurityBot: an LLM agent mentored by pre-trained RL agents in cybersecurity games, learning when to take their advice and when to rely on itself."
+  image: "images/papers/securitybot.webp"
+  tags: [rl]
+  links:
+    - { label: "Paper", url: "https://arxiv.org/abs/2403.17674" }

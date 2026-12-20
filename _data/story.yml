@@ -1,0 +1,88 @@
+# The story section. Each chapter drives one particle formation (shape):
+# orbit | grid | graph | frames | loop | code | question
+
+- num: "01"
+  when: "2021 – 2024"
+  where: "Beijing · Renmin University of China"
+  shape: orbit
+  figure: "an agent and its mentors"
+  title: "Know when to stop asking"
+  body:
+    - "My first research project, with Prof. Keman Huang, put an LLM agent into cybersecurity games next to pre-trained RL agents that acted as its mentors."
+    - "The mentors helped. The harder part was teaching the agent to recognise when it should rely on itself."
+  works:
+    - { label: "SecurityBot", meta: "arXiv 2024", ref: "securitybot" }
+
+- num: "02"
+  when: "2024"
+  where: "ModelBest · OpenBMB"
+  shape: grid
+  figure: "a benchmark, task by task"
+  title: "Measure what agents actually do"
+  body:
+    - "Before making agents better, I wanted an honest picture of how good they were. PyBench is made of everyday work: data analysis, charts, image editing, across more than ten file types, all solved through a code interpreter."
+    - "Open models struggled with it. A fine-tuned 8B model ended up ahead of many 33B and 70B ones."
+  works:
+    - { label: "PyBench", meta: "arXiv 2024", ref: "pybench" }
+
+- num: "03"
+  when: "Fall 2024"
+  where: "Madison, Wisconsin · UW–Madison"
+  shape: graph
+  figure: "a finite state machine"
+  title: "Agents that build agents"
+  body:
+    - "Visiting Prof. Chaowei Xiao's group, I stopped wiring multi-agent systems by hand. MetaAgent reads a task description and writes the system itself: the agents, their tools, and a finite state machine that decides who acts next."
+    - "It performed on par with systems people had tuned for those exact tasks, and became my first ICML paper."
+  works:
+    - { label: "MetaAgent", meta: "ICML 2025", ref: "metaagent" }
+
+- num: "04"
+  when: "2025"
+  where: "SenseTime Research"
+  shape: frames
+  figure: "choosing which frames to watch"
+  title: "Decide what to watch"
+  body:
+    - "Long videos break models that try to look at everything. We trained EVA to plan before it perceives. The agent chooses what to watch, when, and in how much detail, and learns all of it end to end with reinforcement learning."
+    - "Alongside it, ELV-Halluc measures a failure specific to long videos, where every frame is understood correctly and the events are still put together wrong."
+  works:
+    - { label: "EVA", meta: "CVPR 2026", ref: "eva" }
+    - { label: "ELV-Halluc", meta: "CVPR 2026", ref: "elv-halluc" }
+
+- num: "05"
+  when: "2025 – now"
+  where: "Corvallis, Oregon · Oregon State University"
+  shape: loop
+  figure: "design, execute, learn, repeat"
+  title: "Close the loop"
+  body:
+    - "I started my PhD with Prof. Huazheng Wang. Automatic agent systems at the time trained the designer and left the executor frozen. MetaAgent-X trains both together, end to end, with reinforcement learning."
+    - "EvoChamber does it with no training. A pool of identical agents co-evolves at test time until specialists emerge. Live-Evo gives an agent a memory that keeps learning from a live stream of forecasting questions."
+  works:
+    - { label: "MetaAgent-X", meta: "arXiv 2026", ref: "metaagent-x" }
+    - { label: "EvoChamber", meta: "NeurIPS 2026", ref: "evochamber" }
+    - { label: "Live-Evo", meta: "arXiv 2026", ref: "live-evo" }
+
+- num: "06"
+  when: "Summer 2026"
+  where: "ByteDance Seed"
+  shape: code
+  figure: "coding agents"
+  title: "A summer inside a frontier lab"
+  body:
+    - "I spent the summer as a research intern at ByteDance Seed, working on coding agents."
+  works: []
+
+- num: "07"
+  when: "Now"
+  where: "The open question"
+  shape: question
+  figure: "the part still unsolved"
+  title: "Who grades the agent?"
+  body:
+    - "A system that improves itself still needs something to tell it what better means, and that something is usually a person."
+    - "EvalResearchBench asks whether agents can build their own evaluators. The best ones order about 75% of model pairs the way established benchmarks do, against a 91% ceiling. Verifier–harness co-evolution lets the judge improve along with the agent it judges. This is the piece I am working on now."
+  works:
+    - { label: "EvalResearchBench", meta: "arXiv 2026", ref: "erb" }
+    - { label: "Verifier–Harness Co-Evolution", meta: "arXiv 2026", ref: "ucoe" }
