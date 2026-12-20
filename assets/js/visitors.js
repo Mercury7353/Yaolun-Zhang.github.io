@@ -9,7 +9,8 @@
   /* ───────── The visitor record (third-party widget) ─────────
      Loaded on every page view so each visit is counted, without blocking the page.
      The widget script finds its own tag by id and inserts the map after it. If it
-     adds nothing, fall back to the plain image version of the widget. */
+     adds nothing, fall back to the image version of the widget when there is one,
+     otherwise hide the box. */
   (() => {
     const box = document.getElementById('tracker');
     if (!box || !box.dataset.widget) return;
@@ -17,6 +18,7 @@
     const useImage = () => {
       if (settled) return;
       settled = true;
+      if (!box.dataset.image) { box.hidden = true; return; }
       const img = new Image();
       img.alt = 'Map of all visitors';
       img.onerror = () => { box.hidden = true; };

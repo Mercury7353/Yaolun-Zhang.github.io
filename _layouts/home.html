@@ -180,10 +180,14 @@
         {% if tracker_id != "" %}
         <div class="map-side">
           <p class="map-label">Everyone so far</p>
-          {% assign tracker_q = "?d=" | append: tracker_id | append: "&cl=ffffff" %}
-          <div class="tracker" id="tracker" data-script-id="mapmyvisitors" data-widget="//mapmyvisitors.com/map.js{{ tracker_q }}&w=a&co=0a0c18&ct=f4f3ea" data-image="//mapmyvisitors.com/map.png{{ tracker_q }}">
-            <noscript><img src="//mapmyvisitors.com/map.png{{ tracker_q }}" alt="Map of all visitors, by MapMyVisitors"></noscript>
+          {% assign tracker_q = "?d=" | append: tracker_id %}
+          {% if site.visitors.mapmyvisitors_widget == "map" %}
+          <div class="tracker" id="tracker" data-script-id="mapmyvisitors" data-widget="//mapmyvisitors.com/map.js{{ tracker_q }}&cl=ffffff&w=a&co=0a0c18&ct=f4f3ea" data-image="//mapmyvisitors.com/map.png{{ tracker_q }}&cl=ffffff">
+            <noscript><img src="//mapmyvisitors.com/map.png{{ tracker_q }}&cl=ffffff" alt="Map of all visitors, by MapMyVisitors"></noscript>
           </div>
+          {% else %}
+          <div class="tracker tracker--globe" id="tracker" data-script-id="mmvst_globe" data-widget="//mapmyvisitors.com/globe.js{{ tracker_q }}"></div>
+          {% endif %}
           <p class="map-note">The record is kept by MapMyVisitors. Your own point on the live map is looked up once and not stored.</p>
         </div>
         {% endif %}

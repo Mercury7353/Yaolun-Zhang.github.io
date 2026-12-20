@@ -653,6 +653,9 @@ main, .footer { position: relative; z-index: 2; }
 .tracker { border: 1px solid var(--line); border-radius: 0.7rem; overflow: hidden; }
 .tracker[hidden] { display: none; }
 .tracker img { display: block; width: 100%; height: auto; }
+/* The globe widget draws itself as wide as its parent; keep it off the card edge
+   and nudge its cyan toward the page's blue. */
+.tracker--globe { border: 0; overflow: visible; width: 100%; max-width: 17.5rem; margin-inline: auto; filter: hue-rotate(18deg) saturate(1.08); }
 .map-note { margin-top: auto; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.04em; color: var(--muted); }
 
 /* ───────────── Footer ───────────── */
